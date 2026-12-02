@@ -24,7 +24,7 @@ export const SYSTUTOR_NEOFETCH = `
   Frontend:     React + TypeScript + Tailwind
   DB:           PostgreSQL 16
   Cache:        Redis
-  Plugins:      logistics, crm, productos, ventas
+  Plugins:      logistics, crm, ventas
   Ambiente:     ${typeof window !== "undefined" ? window.location.hostname : "Termux"}
   Monitor:      ${typeof navigator !== "undefined" ? navigator.platform : "aarch64"}
   ────────────────────────────────────────────
