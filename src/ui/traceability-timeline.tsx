@@ -1,3 +1,23 @@
+import {
+  Calendar,
+  CalendarDays,
+  Camera,
+  Circle,
+  ClipboardList,
+  FileText,
+  HeartPulse,
+  Move,
+  Package,
+  Plus,
+  RefreshCw,
+  Scale,
+  Shield,
+  Truck,
+  User,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+
 import { Button } from "./button";
 import { Card, CardContent, CardHeader, CardTitle } from "./card";
 import { EmptyState } from "./empty-state";
@@ -27,24 +47,29 @@ interface TraceabilityTimelineProps {
   loadingMore?: boolean;
 }
 
-const EVENT_ICONS: Record<string, string> = {
-  created: "\u{2795}",
-  state_change: "\u{1f504}",
-  scan: "\u{1f4f7}",
-  loaded: "\u{1f69a}",
-  unloaded: "\u{1f6cf}",
-  moved: "\u{1f9f3}",
-  hydrotest: "\u{1f4e6}",
-  retimbrado: "\u{1f527}",
-  service: "\u{1f6e0}",
-  warranty: "\u{1f6e1}",
-  ownership: "\u{1f464}",
-  label_print: "\u{1f4c4}",
-  weight_updated: "\u2696",
-  medical_flag_changed: "\u2695",
-  contract_assigned: "\u{1f4cb}",
-  contract_released: "\u{1f4c5}",
+const EVENT_ICONS: Record<string, LucideIcon> = {
+  created: Plus,
+  state_change: RefreshCw,
+  scan: Camera,
+  loaded: Truck,
+  unloaded: Package,
+  moved: Move,
+  hydrotest: Package,
+  retimbrado: Wrench,
+  service: Wrench,
+  warranty: Shield,
+  ownership: User,
+  label_print: FileText,
+  weight_updated: Scale,
+  medical_flag_changed: HeartPulse,
+  contract_assigned: ClipboardList,
+  contract_released: Calendar,
 };
+
+function EventIcon({ eventType }: { eventType: string }) {
+  const Icon = EVENT_ICONS[eventType] ?? Circle;
+  return <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />;
+}
 
 function formatTimestamp(ts: string): { date: string; time: string } {
   const d = new Date(ts);
@@ -115,18 +140,24 @@ export function TraceabilityTimeline({
               <Card key={`${event.timestamp}-${event.event_type}-${idx}`}>
                 <CardHeader className="py-3">
                   <CardTitle className="flex items-center gap-2 text-sm font-medium">
-                    <span className="text-lg">
-                      {EVENT_ICONS[event.event_type] ?? "\u2022"}
+                    <span className="inline-flex items-center gap-1.5">
+                      <EventIcon eventType={event.event_type} />
+                      <span>{event.description}</span>
                     </span>
-                    <span>{event.description}</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pb-3 text-xs text-muted-foreground">
                   <div className="flex gap-4">
-                    <span>
-                      {"\u{1f4c5}"} {formatTimestamp(event.timestamp).time}
+                    <span className="inline-flex items-center gap-1.5">
+                      <CalendarDays className="h-3 w-3" aria-hidden="true" />
+                      {formatTimestamp(event.timestamp).time}
                     </span>
-                    {event.actor ? <span>{"\u{1f464}"} {event.actor}</span> : null}
+                    {event.actor ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <User className="h-3 w-3" aria-hidden="true" />
+                        {event.actor}
+                      </span>
+                    ) : null}
                   </div>
                   {Object.keys(event.metadata).length > 0 ? (
                     <details className="mt-2">
