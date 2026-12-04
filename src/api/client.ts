@@ -87,6 +87,10 @@ export function setTokenProvider(provider: TokenProvider) {
   tokenProvider = provider;
 }
 
+export function getAuthToken(): string | null {
+  return tokenProvider();
+}
+
 export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
   const token = tokenProvider();
   const headers = new Headers(init?.headers);
